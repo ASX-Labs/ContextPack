@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-header">
+    <div class="popup-logo">ContextPack</div>
+    <span class="popup-version">v1.0</span>
+  </div>
+
+  <div class="active-summary" id="active-summary"></div>
+
+  <div class="section">
+    <div class="section-label">CREATE PACK</div>
+    <input type="text" id="pack-name" placeholder="Pack name (e.g. Senior Developer)">
+    <textarea id="pack-context" placeholder="Context to prepend to your prompts..." rows="3"></textarea>
+    <div class="create-row">
+      <select id="pack-category"></select>
+      <button class="save-btn" id="save-btn">Create Pack</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">YOUR PACKS</div>
+    <div class="pack-list" id="pack-list"></div>
+  </div>
+
+  <div class="popup-footer">
+    <button class="footer-link" id="btn-export">Export</button>
+    <button class="footer-link" id="btn-import">Import</button>
+    <button class="footer-link" id="btn-options">Settings</button>
+  </div>
+
+  <input type="file" id="import-file" accept=".json" style="display:none">
+  <script src="popup.js"></script>
+</body>
+</html>

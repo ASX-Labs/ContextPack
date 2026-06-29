@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ContextPack — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <nav class="sidebar">
+      <div class="sidebar-logo">ContextPack</div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="packs">Packs</li>
+        <li class="nav-item" data-tab="settings">Settings</li>
+        <li class="nav-item" data-tab="categories">Categories</li>
+        <li class="nav-item" data-tab="data">Data</li>
+        <li class="nav-item" data-tab="about">About</li>
+      </ul>
+    </nav>
+
+    <div class="main-content">
+
+      <div class="tab-panel active" id="tab-packs">
+        <h2 class="tab-title">Context Packs</h2>
+        <p class="tab-desc">Create and manage reusable context blocks. Toggle them on to auto-prepend to your prompts.</p>
+
+        <div class="card">
+          <div class="card-label">CREATE NEW PACK</div>
+          <input type="text" id="new-pack-name" placeholder="Pack name..." class="opt-input">
+          <textarea id="new-pack-context" placeholder="Context instructions..." class="opt-input" rows="4"></textarea>
+          <div class="create-row">
+            <select id="new-pack-category" class="opt-select"></select>
+            <button class="save-btn" id="create-pack-btn">Create</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">YOUR PACKS</div>
+          <div id="packs-list" class="packs-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-settings">
+        <h2 class="tab-title">Settings</h2>
+        <p class="tab-desc">Configure how context packs are applied to your prompts.</p>
+
+        <div class="card">
+          <div class="card-label">CONTEXT PLACEMENT</div>
+          <p class="card-desc">Where the active context is inserted relative to your prompt.</p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="mode" value="prepend">
+              <div><div class="radio-title">Prepend</div><div class="radio-desc">Context goes before your prompt</div></div>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="mode" value="append">
+              <div><div class="radio-title">Append</div><div class="radio-desc">Context goes after your prompt</div></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">SEPARATOR</div>
+          <p class="card-desc">Text inserted between context and your prompt.</p>
+          <select id="separator-select" class="opt-select">
+            <option value="\n\n---\n\n">--- (horizontal rule)</option>
+            <option value="\n\n">Double newline</option>
+            <option value="\n\n===\n\n">=== (separator)</option>
+            <option value="\n\n[Context End]\n\n">[Context End] tag</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="card-label">AUTO-APPLY</div>
+          <p class="card-desc">Automatically prepend active context when you press Enter.</p>
+          <label class="toggle-switch">
+            <input type="checkbox" id="auto-apply-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-label">FLOATING INDICATOR</div>
+          <p class="card-desc">Show the active packs indicator on AI chatbot pages.</p>
+          <label class="toggle-switch">
+            <input type="checkbox" id="indicator-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <button class="save-btn" id="save-settings-btn">Save Settings</button>
+      </div>
+
+      <div class="tab-panel" id="tab-categories">
+        <h2 class="tab-title">Categories</h2>
+        <p class="tab-desc">Organize your context packs into categories.</p>
+        <div class="card">
+          <div class="card-label">ADD CATEGORY</div>
+          <div class="add-row">
+            <input type="text" id="new-category" placeholder="Category name..." class="opt-input">
+            <button class="save-btn" id="add-category-btn">Add</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-label">YOUR CATEGORIES</div>
+          <div id="categories-list" class="categories-list"></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-data">
+        <h2 class="tab-title">Data Management</h2>
+        <p class="tab-desc">Import, export, or clear your context packs.</p>
+        <div class="card">
+          <div class="card-label">EXPORT</div>
+          <p class="card-desc">Download all packs and categories as JSON.</p>
+          <button class="save-btn" id="export-btn">Export All Data</button>
+        </div>
+        <div class="card">
+          <div class="card-label">IMPORT</div>
+          <p class="card-desc">Import packs from a JSON file.</p>
+          <button class="save-btn secondary" id="import-btn">Import Data</button>
+          <input type="file" id="import-file" accept=".json" style="display:none">
+        </div>
+        <div class="card danger-card">
+          <div class="card-label">DANGER ZONE</div>
+          <p class="card-desc">Delete all packs and reset to defaults.</p>
+          <button class="danger-btn" id="clear-btn">Clear All Data</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-about">
+        <h2 class="tab-title">About ContextPack</h2>
+        <p class="tab-desc">Attach reusable context to every AI prompt.</p>
+        <div class="card">
+          <div class="card-label">VERSION</div>
+          <p class="about-text">ContextPack v1.0.0</p>
+        </div>
+        <div class="card">
+          <div class="card-label">HOW IT WORKS</div>
+          <p class="about-text">Create context packs with your role, preferences, or instructions. Toggle them on, and they auto-prepend to every prompt you send on supported AI chatbot sites. No more re-typing the same context every conversation.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">KEYBOARD SHORTCUT</div>
+          <p class="about-text">Press <kbd>Alt</kbd> + <kbd>X</kbd> on any AI site to open the context pack overlay.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">SYNC</div>
+          <p class="about-text">All packs sync across devices via Chrome sync storage.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">PRIVACY</div>
+          <p class="about-text">100% local. No external APIs, no servers, no tracking.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>

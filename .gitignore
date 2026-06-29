@@ -1,0 +1,14 @@
+*.crx
+*.pem
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.suo
+*.user
+*.log
+node_modules/
+dist/
+build/
